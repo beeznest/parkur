@@ -375,6 +375,17 @@
                 value-key="booleanValue"
               />
             </FieldGroup>
+
+            <FieldGroup :title="t('Hide question type')">
+              <RadioChoice
+                v-for="option in booleanOptions"
+                :key="`hide-question-type-${option.booleanValue}`"
+                v-model="form.hideQuestionType"
+                name="hideQuestionType"
+                :option="option"
+                value-key="booleanValue"
+              />
+            </FieldGroup>
           </div>
 
           <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -938,6 +949,7 @@ const form = reactive({
   questionSelectionType: 1,
   displayCategoryName: true,
   hideQuestionTitle: false,
+  hideQuestionType: false,
   hideQuestionNumber: false,
   propagateNeg: false,
   saveCorrectAnswers: 0,
@@ -1199,6 +1211,7 @@ function fillForm(data) {
   form.questionSelectionType = Number(data.questionSelectionType || 1)
   form.displayCategoryName = true === data.displayCategoryName
   form.hideQuestionTitle = true === data.hideQuestionTitle
+  form.hideQuestionType = true === data.hideQuestionType
   form.hideQuestionNumber = true === data.hideQuestionNumber
   form.propagateNeg = true === data.propagateNeg
   form.saveCorrectAnswers = Number(data.saveCorrectAnswers || 0)
@@ -1501,6 +1514,7 @@ function buildPayload() {
     questionSelectionType: Number(form.questionSelectionType || 1),
     displayCategoryName: form.displayCategoryName,
     hideQuestionTitle: form.hideQuestionTitle,
+    hideQuestionType: form.hideQuestionType,
     hideQuestionNumber: form.hideQuestionNumber,
     propagateNeg: form.propagateNeg,
     saveCorrectAnswers: Number(form.saveCorrectAnswers || 0),

@@ -2429,6 +2429,27 @@ Then("I click the {string} icon in the row for {string}", async ({ page }, selec
   await page.locator("tr", { hasText: rowText }).locator(selector).first().click()
 })
 
+// Not ported — new, for toolExerciseHideQuestionType.feature: the exercise player and the result page
+// write "Question 1 · Unique answer" above each question, and the middle dot separates the number from
+// the question type in every language. The label of the type itself depends on the learner's language
+// (acostea is fr_69 on some dev instances, so "Unique answer" reads "Question à réponse unique"), so
+// the dot is what tells whether the type is shown. The label must be visible first, or a missing
+// question would make the negative check pass for nothing.
+async function exerciseQuestionLabel(page: Page, position: number) {
+  const label = page.locator(".exercise-question-label").nth(position - 1)
+  await expect(label).toBeVisible({ timeout: 30000 })
+
+  return label
+}
+
+Then("the label of question {int} should show its type", async ({ page }, position: number) => {
+  await expect(await exerciseQuestionLabel(page, position)).toContainText("·")
+})
+
+Then("the label of question {int} should not show its type", async ({ page }, position: number) => {
+  await expect(await exerciseQuestionLabel(page, position)).not.toContainText("·")
+})
+
 // Not ported — new, for toolGroup.feature's group_category action icons
 // (edit/create-groups/delete). Unlike a group ROW (a real `<tr>`), a
 // category's own header is a `<div class="page-header section-header">`

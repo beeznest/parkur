@@ -320,6 +320,7 @@ final readonly class ExerciseListActionProcessor implements ProcessorInterface
             ->setQuestionSelectionType((int) ($sourceQuiz->getQuestionSelectionType() ?? 0))
             ->setHideQuestionNumber((int) ($sourceQuiz->getHideQuestionNumber() ?? 0))
             ->setHideQuestionTitle($sourceQuiz->isHideQuestionTitle())
+            ->setHideQuestionType($sourceQuiz->isHideQuestionType())
             ->setShowPreviousButton($sourceQuiz->isShowPreviousButton())
             ->setNotifications($sourceQuiz->getNotifications())
             ->setAutoLaunch($sourceQuiz->isAutoLaunch())

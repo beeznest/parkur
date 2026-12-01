@@ -599,6 +599,7 @@ final readonly class ExerciseRuntimeProvider implements ProviderInterface
             'preventBackwards' => 1 === (int) $quiz->getPreventBackwards(),
             'hideQuestionNumber' => 1 === (int) $quiz->getHideQuestionNumber(),
             'hideQuestionTitle' => true === $quiz->isHideQuestionTitle(),
+            'hideQuestionType' => true === $quiz->isHideQuestionType(),
             'showPreviousButton' => true === $quiz->isShowPreviousButton(),
             'hideAttemptsTable' => true === $quiz->isHideAttemptsTable(),
             'questionSelectionType' => (int) ($quiz->getQuestionSelectionType() ?? 0),
