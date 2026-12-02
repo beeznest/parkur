@@ -1801,6 +1801,7 @@ import BaseInputNumber from "../../components/basecomponents/BaseInputNumber.vue
 import BaseTextArea from "../../components/basecomponents/BaseTextArea.vue"
 import BaseTinyEditor from "../../components/basecomponents/BaseTinyEditor.vue"
 import exerciseService from "../../services/exerciseService"
+import { markInlineTextImages } from "../../utils/inlineTextImages"
 import ExerciseTeacherAudioRecorder from "./components/ExerciseTeacherAudioRecorder.vue"
 import { useTranslatedHtml } from "../../composables/useTranslatedHtml"
 
@@ -2062,6 +2063,7 @@ async function loadResult() {
     errorMessage.value = t("Could not load exercise result")
   } finally {
     isLoading.value = false
+    nextTick(() => markInlineTextImages(".exercise-result-html img"))
   }
 }
 
@@ -2829,6 +2831,12 @@ watch(
 .exercise-result-html :deep(img) {
   max-width: 100%;
   height: auto;
+}
+
+.exercise-result-html :deep(img[data-inline-text-image]) {
+  display: inline;
+  margin: 0;
+  vertical-align: middle;
 }
 
 .exercise-result-html :deep(.tiny-content) {

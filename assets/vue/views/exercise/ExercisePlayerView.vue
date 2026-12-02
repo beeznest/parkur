@@ -1692,6 +1692,7 @@ import BaseTinyEditor from "../../components/basecomponents/BaseTinyEditor.vue"
 import AudioRecorder from "../../components/AudioRecorder.vue"
 import ExerciseFillBlanksRuntime from "./components/ExerciseFillBlanksRuntime.vue"
 import exerciseService from "../../services/exerciseService"
+import { markInlineTextImages } from "../../utils/inlineTextImages"
 import { useTranslatedHtml } from "../../composables/useTranslatedHtml"
 
 const { t } = useI18n()
@@ -4913,6 +4914,7 @@ function scheduleRuntimeHtmlEnhancement() {
 
   nextTick(() => {
     markZoomableRuntimeImages()
+    markInlineTextImages(".exercise-runtime-html img")
     applyGlossaryTermsToRuntimeHtml()
   })
 }
@@ -5131,6 +5133,12 @@ watch(
 
 .exercise-runtime-html :deep(img[data-exercise-runtime-zoom="1"]) {
   cursor: zoom-in;
+}
+
+.exercise-runtime-html :deep(img[data-inline-text-image]) {
+  display: inline;
+  margin: 0;
+  vertical-align: middle;
 }
 
 .exercise-runtime-html :deep(.glossary-term) {
