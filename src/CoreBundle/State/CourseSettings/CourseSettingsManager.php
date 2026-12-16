@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Chamilo\CoreBundle\State\CourseSettings;
 
+use BbbPlugin;
 use Chamilo\CoreBundle\AiProvider\AiProviderFactory;
 use Chamilo\CoreBundle\Entity\AccessUrl;
 use Chamilo\CoreBundle\Entity\Course;
@@ -58,6 +59,12 @@ final readonly class CourseSettingsManager
         'course_block_footer_center',
         'course_block_footer_right',
     ];
+    private const array BBB_SETTINGS = [
+        'big_blue_button_record_and_store' => 'Record and store sessions',
+        'bbb_enable_conference_in_groups' => 'Allow conference in groups',
+        'bbb_force_record_generation' => 'Force record generation at the end of the meeting',
+        'big_blue_button_students_start_conference_in_groups' => 'Allow students to start conference in their groups.',
+    ];
     private const array AI_FEATURES = [
         'learning_path_generator' => 'Enable learning path generator',
         'exercise_generator' => 'Enable exercise generator',
@@ -107,6 +114,10 @@ final readonly class CourseSettingsManager
         'course_block_footer_left' => 'plugin',
         'course_block_footer_center' => 'plugin',
         'course_block_footer_right' => 'plugin',
+        'big_blue_button_record_and_store' => 'plugin',
+        'bbb_enable_conference_in_groups' => 'plugin',
+        'bbb_force_record_generation' => 'plugin',
+        'big_blue_button_students_start_conference_in_groups' => 'plugin',
         'learning_path_generator' => 'ai_helpers',
         'exercise_generator' => 'ai_helpers',
         'open_answers_grader' => 'ai_helpers',
@@ -229,6 +240,10 @@ final readonly class CourseSettingsManager
         'unsubscribe',
         'course_home_notify_enabled',
         'course_legal_remove_previous_agreements',
+        'big_blue_button_record_and_store',
+        'bbb_enable_conference_in_groups',
+        'bbb_force_record_generation',
+        'big_blue_button_students_start_conference_in_groups',
     ];
 
     private const array ALLOWED_AUTO_LAUNCH_OPTIONS = [
@@ -439,6 +454,16 @@ final readonly class CourseSettingsManager
 
         foreach (self::COURSE_BLOCK_SETTINGS as $variable) {
             $values[$variable] = (string) $this->getCourseSettingValue($course, $variable, '');
+        }
+
+        // A course without its own row follows the plugin's global value at runtime: show that value,
+        // so that saving the form does not switch such a course to "off".
+        $bbbPlugin = $this->getBbbPlugin();
+        foreach (self::BBB_SETTINGS as $variable => $_label) {
+            if (null !== $bbbPlugin && $bbbPlugin->validateCourseSetting($variable)) {
+                $globalValue = \in_array($bbbPlugin->get($variable), ['true', '1', 1, true], true);
+                $values[$variable] = $this->toBool($this->getCourseSettingValue($course, $variable, $globalValue));
+            }
         }
 
         foreach (self::AI_FEATURES as $variable => $_label) {
@@ -838,6 +863,20 @@ final readonly class CourseSettingsManager
                 $this->field('course_block_footer_center', 'Footer center', 'editor'),
                 $this->field('course_block_footer_right', 'Footer right', 'editor'),
             ], collapsed: true);
+        }
+
+        $bbbPlugin = $this->getBbbPlugin();
+        if (null !== $bbbPlugin) {
+            // Each field is offered when the plugin's own rule allows it; none when the course settings are locked.
+            $bbbFields = [];
+            foreach (self::BBB_SETTINGS as $variable => $label) {
+                if ($bbbPlugin->validateCourseSetting($variable)) {
+                    $bbbFields[] = $this->field($variable, $label, 'checkbox');
+                }
+            }
+            if ([] !== $bbbFields) {
+                $sections[] = $this->section('bbb', 'Videoconference', 'camera', $bbbFields, collapsed: true);
+            }
         }
 
         if (!empty($integrations['courseHomeNotify']['enabled'])) {
@@ -1799,6 +1838,9 @@ final readonly class CourseSettingsManager
         if (\in_array($variable, self::COURSE_BLOCK_SETTINGS, true)) {
             return $this->pluginHelper->isPluginEnabled('CourseBlock');
         }
+        if (isset(self::BBB_SETTINGS[$variable])) {
+            return (bool) $this->getBbbPlugin()?->validateCourseSetting($variable);
+        }
 
         return match ($variable) {
             'documents_default_visibility' => $this->settingEnabled('documents_default_visibility_defined_in_course'),
@@ -1823,6 +1865,19 @@ final readonly class CourseSettingsManager
     private function settingEnabled(string $key): bool
     {
         return $this->toBool($this->settingsManager->getSetting($key, true));
+    }
+
+    /**
+     * The BigBlueButton plugin, when it is enabled on the current portal.
+     */
+    private function getBbbPlugin(): ?BbbPlugin
+    {
+        if (!$this->pluginHelper->isPluginEnabled('Bbb')) {
+            return null;
+        }
+        $plugin = $this->pluginHelper->loadLegacyPlugin('Bbb');
+
+        return $plugin instanceof BbbPlugin ? $plugin : null;
     }
 
     private function toBool(mixed $value): bool

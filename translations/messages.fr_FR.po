@@ -43497,3 +43497,15 @@ msgid "Orphan file and its physical content have been deleted definitively."
 msgstr "Le fichier orphelin et son contenu physique ont été supprimés définitivement."
 msgid "Survey published. Created: %d. Updated: %d. Messages sent: %d."
 msgstr "Enquête publiée. Créées : %d. Mises à jour : %d. Messages envoyés : %d."
+
+msgid "Record and store sessions"
+msgstr "Enregistrer les sessions de vidéoconférence"
+
+msgid "Allow conference in groups"
+msgstr "Permettre la création de vidéoconférence pour les groupes"
+
+msgid "Force record generation at the end of the meeting"
+msgstr "Forcer la génération de l'enregistrement à la fin de la session"
+
+msgid "Allow students to start conference in their groups."
+msgstr "Permettre aux apprenants de démarrer les vidéoconférences de leurs groupes"

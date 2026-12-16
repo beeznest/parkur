@@ -41759,3 +41759,15 @@ msgstr "This file is still used by at least one resource and cannot be deleted."
 
 msgid "Orphan file and its physical content have been deleted definitively."
 msgstr "Orphan file and its physical content have been deleted definitively."
+
+msgid "Record and store sessions"
+msgstr "Record and store sessions"
+
+msgid "Allow conference in groups"
+msgstr "Allow conference in groups"
+
+msgid "Force record generation at the end of the meeting"
+msgstr "Force record generation at the end of the meeting"
+
+msgid "Allow students to start conference in their groups."
+msgstr "Allow students to start conference in their groups."
