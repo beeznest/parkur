@@ -7,7 +7,9 @@ declare(strict_types=1);
 namespace Chamilo\CoreBundle\Security\Authorization\Voter;
 
 use Chamilo\CoreBundle\Entity\Course;
+use Chamilo\CoreBundle\Entity\Session;
 use Chamilo\CoreBundle\Entity\User;
+use Chamilo\CoreBundle\Helpers\CidReqHelper;
 use Chamilo\CoreBundle\Repository\Node\CourseRepository;
 use Chamilo\CourseBundle\Entity\CGroup;
 use Chamilo\CourseBundle\Repository\CGroupRepository;
@@ -31,19 +33,22 @@ class GroupVoter extends Voter
 
     private AccessDecisionManagerInterface $accessDecisionManager;
     private RequestStack $requestStack;
+    private CidReqHelper $cidReqHelper;
 
     public function __construct(
         // EntityManager $entityManager,
         // CourseRepository $courseManager,
         // CGroupRepository $groupManager,
         RequestStack $requestStack,
-        AccessDecisionManagerInterface $accessDecisionManager
+        AccessDecisionManagerInterface $accessDecisionManager,
+        CidReqHelper $cidReqHelper
     ) {
         // $this->entityManager = $entityManager;
         // $this->courseManager = $courseManager;
         // $this->groupManager = $groupManager;
         $this->accessDecisionManager = $accessDecisionManager;
         $this->requestStack = $requestStack;
+        $this->cidReqHelper = $cidReqHelper;
     }
 
     protected function supports(string $attribute, $subject): bool
@@ -88,7 +93,13 @@ class GroupVoter extends Voter
         }
 
         if (Course::REGISTERED === $course->getVisibility()) {
-            if (!$course->hasSubscriptionByUser($user)) {
+            // A student of the course in the current session has no course_rel_user row of the base course.
+            $session = $this->cidReqHelper->getDoctrineSessionEntity();
+            $isSessionStudent = $user instanceof User
+                && $session instanceof Session
+                && $session->hasUserInCourse($user, $course, Session::STUDENT);
+
+            if (!$isSessionStudent && !$course->hasSubscriptionByUser($user)) {
                 return false;
             }
         }
