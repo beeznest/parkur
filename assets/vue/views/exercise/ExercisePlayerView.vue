@@ -786,10 +786,11 @@
             </div>
 
             <div v-else-if="isOpenQuestion(question)" class="space-y-2">
-              <textarea
+              <BaseTinyEditor
                 v-model="answers[question.id].text"
-                class="min-h-32 w-full rounded border border-gray-30 px-3 py-2 text-sm"
-                :name="`question_${question.id}_text`"
+                :editor-id="`question_${question.id}_text`"
+                :full-page="false"
+                :title="t('Your answer')"
               />
             </div>
 
