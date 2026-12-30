@@ -3292,7 +3292,7 @@
     "Teacher correction": "Korrektur der Lehrkraft",
     "Save correction": "Korrektur speichern",
     "Save as draft": "Als Entwurf speichern",
-    "Learner audio": "Audio der Lernenden",
+    "Learner audio": "Audio des Lernenden",
     "Download audio": "Audio herunterladen",
     "No uploaded audio": "Kein hochgeladenes Audio",
     "Learner Office document": "Office-Dokument der Lernenden",
@@ -4432,5 +4432,7 @@
     "You must give a positive score for each hotspots": "Sie m\u00fcssen eine positive (>0) f\u00fcr alle Hotspots angeben",
     "Your browser could not be verified. Please try again, or try another browser or device before starting your test.": "Ihr Browser konnte nicht verifiziert werden. Bitte versuchen Sie es erneut, oder verwenden Sie einen anderen Browser oder ein anderes Ger\u00e4t, bevor Sie Ihren Test starten.",
     "Your browser has been verified. You can safely proceed.": "Ihr Browser wurde verifiziert. Sie k\u00f6nnen sicher fortfahren.",
-    "to a pro plan to get help from an AI to generate quality questions for you.": "auf einen Pro-Plan, um Hilfe von einer KI zu erhalten, die qualitativ hochwertige Fragen f\u00fcr Sie generiert."
+    "to a pro plan to get help from an AI to generate quality questions for you.": "auf einen Pro-Plan, um Hilfe von einer KI zu erhalten, die qualitativ hochwertige Fragen f\u00fcr Sie generiert.",
+    "completed": "abgeschlossen",
+    "incomplete": "unvollst\u00e4ndig"
 }

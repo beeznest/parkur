@@ -4441,5 +4441,7 @@
     "You must give a positive score for each hotspots": "You must give a positive score for each hotspots",
     "Your browser could not be verified. Please try again, or try another browser or device before starting your test.": "Your browser could not be verified. Please try again, or try another browser or device before starting your test.",
     "Your browser has been verified. You can safely proceed.": "Your browser has been verified. You can safely proceed.",
-    "to a pro plan to get help from an AI to generate quality questions for you.": "to a pro plan to get help from an AI to generate quality questions for you."
+    "to a pro plan to get help from an AI to generate quality questions for you.": "to a pro plan to get help from an AI to generate quality questions for you.",
+    "completed": "completed",
+    "incomplete": "incomplete"
 }
